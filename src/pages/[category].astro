@@ -6,7 +6,18 @@ const sections = {
   'cult-classics': { name: 'Cult Classics', description: 'Cinema that never leaves us.' }
 };
 export function getStaticPaths() {
-  return Object.entries(sections).map(([category, details]) => ({ params: { category }, props: { details } }));
+  const sections = {
+    news: { name: 'News', description: 'The latest in the world of film.' },
+    reviews: { name: 'Reviews', description: 'Films worth talking about.' },
+    features: { name: 'Features', description: 'Behind the stories, scenes, and creators.' },
+    'cult-classics': { name: 'Cult Classics', description: 'Cinema that never leaves us.' }
+  };
+
+  return Object.entries(sections).map(([category, details]) => ({
+    params: { category },
+    props: { details }
+  }));
+}
 }
 const { details } = Astro.props;
 ---
