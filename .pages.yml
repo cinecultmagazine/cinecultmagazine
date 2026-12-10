@@ -47,6 +47,7 @@ content:
         label: Film Era
         type: select
         options:
+          multiple: true
           values:
             - name: silent-films
               label: Silent Films
