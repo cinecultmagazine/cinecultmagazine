@@ -1,0 +1,10 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+export async function getStaticPaths(){
+  const { articles } = await import('../../data/articles.js');
+  return articles.map(article => ({params: {slug: article.slug}, props: {article}}));
+}
+const { article } = Astro.props;
+---
+<SiteLayout title={`${article.title} | Cinecult Magazine`} description={article.excerpt || article.title}><article class="wrap contentwrap"><header class="pagelead"><span class="eyebrow">{article.era || article.category}</span><h1>{article.title}</h1><p>{article.excerpt}</p><small>{article.author} · {article.date}</small></header>{article.cover && <img src={article.cover} alt="" style="width:100%;max-height:550px;object-fit:cover"/>}<div class="articlebody">{(article.paragraphs || []).map(p => <p>{p}</p>)}</div></article></SiteLayout>
+<style>.articlebody{max-width:760px;margin:45px auto;font-size:18px;line-height:1.9}.articlebody p{margin-bottom:24px}</style>

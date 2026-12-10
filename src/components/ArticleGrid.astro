@@ -1,0 +1,4 @@
+---
+const { posts = [], emptyLabel = 'The first stories are on their way.' } = Astro.props;
+---
+{posts.length ? <div class="articlegrid">{posts.map(post => <a class="articlecard" href={`/articles/${post.slug}/`}><div class="thumb">{post.cover ? <img src={post.cover} alt="" loading="lazy"/> : <span>CINECULT</span>}</div><div class="cardbody"><span class="eyebrow">{post.era || post.category}</span><h3>{post.title}</h3><p>{post.excerpt}</p><small>{post.author || 'Cinecult Magazine'} · {post.date || ''}</small></div></a>)}</div> : <div class="empty"><span class="kicker">THE CINECULT ARCHIVE</span><p>{emptyLabel}</p><small>Original articles will appear here as soon as they're published.</small></div>}

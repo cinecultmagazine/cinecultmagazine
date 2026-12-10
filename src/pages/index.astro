@@ -1,56 +1,15 @@
 ---
-const categories = [
-  { name: 'News', description: 'What’s happening in film and television.', url: '/news/' },
-  { name: 'Reviews', description: 'Fresh perspectives on the films we watch.', url: '/reviews/' },
-  { name: 'Features', description: 'Stories, ideas, and the people behind cinema.', url: '/features/' },
-  { name: 'Cult Classics', description: 'The unforgettable films worth revisiting.', url: '/cult-classics/' },
-];
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ArticleGrid from '../components/ArticleGrid.astro';
+import { eras } from '../data/site.js';
+import { articles } from '../data/articles.js';
+const latest = articles.slice(0,6);
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Cinecult Magazine — film news, reviews, features, and cult classics." />
-    <meta name="theme-color" content="#20244e" />
-    <title>Cinecult Magazine | Film. Culture. Stories.</title>
-    <link rel="icon" type="image/jpeg" href="/cinecult-logo.jpg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <header class="top">
-      <div class="wrap top-inner">
-        <a href="/" class="brand" aria-label="Cinecult Magazine home"><img src="/cinecult-logo.jpg" alt="Cinecult Magazine" /><span>CINECULT <small>MAGAZINE</small></span></a>
-        <nav aria-label="Primary navigation">
-          {categories.map((category) => <a href={category.url}>{category.name}</a>)}
-        </nav>
-      </div>
-    </header>
-    <main>
-      <section class="hero">
-        <div class="wrap hero-inner">
-          <div class="hero-copy">
-            <div class="eyebrow">INDEPENDENT FILM CULTURE</div>
-            <h1>THE STORIES<br />BEHIND <em>THE SCREEN.</em></h1>
-            <p>Film news, thoughtful reviews, deep dives and the cult classics that stay with us.</p>
-            <a class="cta" href="#explore">EXPLORE THE MAGAZINE <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="hero-art" aria-label="Cinecult identity"><img src="/cinecult-logo.jpg" alt="Cinecult Magazine film-inspired logo" /></div>
-        </div>
-      </section>
-      <section class="wrap content" id="explore">
-        <div class="section-heading"><div><div class="eyebrow">DISCOVER CINECULT</div><h2>EXPLORE OUR WORLD</h2></div><p>Four ways to discover film.</p></div>
-        <div class="cards">
-          {categories.map((category, i) => <a class="card" href={category.url}><div class="card-index">0{i+1} / CINEMA</div><h3>{category.name}</h3><p>{category.description}</p><div class="card-arrow">↗</div></a>)}
-        </div>
-      </section>
-      <section class="mission"><div class="wrap mission-inner"><div class="eyebrow">OUR POINT OF VIEW</div><h2>CINEMA IS MORE<br />THAN <em>ENTERTAINMENT.</em></h2><p>We celebrate the films, artists and conversations that shape movie culture. Welcome to Cinecult Magazine.</p></div></section>
-    </main>
-    <footer><div class="wrap footer-inner"><span>© {new Date().getFullYear()} CINECULT MAGAZINE</span><div><a href="https://www.facebook.com/cinecultmagazine" target="_blank" rel="noopener noreferrer">FACEBOOK ↗</a><a href="https://www.instagram.com/cinecultmagazine/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></div></div></footer>
-  </body>
-</html>
-<style is:global>
-:root{color-scheme:light;--navy:#20244e;--wine:#861934;--cream:#f6f4f3;--ink:#131626;--muted:#6c6d75}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);font-family:'DM Sans',Arial,sans-serif;color:var(--ink)}a{text-decoration:none;color:inherit}.wrap{max-width:1160px;margin:auto;padding:0 28px}.top{background:var(--navy);color:#fff;border-bottom:3px solid var(--wine)}.top-inner{display:flex;justify-content:space-between;align-items:center;min-height:91px;gap:24px}.brand{display:flex;align-items:center;gap:14px;letter-spacing:1.6px;font-family:Oswald,sans-serif;font-size:24px;font-weight:600}.brand img{height:56px;width:56px;object-fit:contain}.brand small{font-size:11px;letter-spacing:3.5px;display:block;font-family:'DM Sans',sans-serif}.top nav{display:flex;flex-wrap:wrap;gap:27px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px}.top nav a:hover,.footer-inner a:hover{color:#f2a4b7}.hero{background:linear-gradient(125deg,#20244e 0%,#191d40 70%,#431c43 100%);color:white;overflow:hidden}.hero-inner{min-height:565px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px}.eyebrow{font-size:11px;letter-spacing:3px;font-weight:700;color:#b24b6a}.hero .eyebrow{color:#f7b7cb}.hero h1,.mission h2{font-family:Oswald,sans-serif;font-size:clamp(54px,7vw,98px);line-height:1.05;letter-spacing:-1px;margin:20px 0}.hero h1 em,.mission h2 em{font-style:normal;color:#e69ab0}.hero p{max-width:470px;color:#d4d7e5;font-size:17px;line-height:1.7}.cta{display:inline-flex;gap:24px;align-items:center;background:var(--wine);color:#fff;font-size:12px;letter-spacing:1.5px;font-weight:700;padding:17px 20px;margin-top:24px}.cta:hover{background:#a32245}.hero-art{display:flex;align-items:center;justify-content:center}.hero-art img{width:min(100%,390px);aspect-ratio:1/1;object-fit:contain;filter:drop-shadow(0 20px 40px #090b22a8);border:1px solid #ffffff22}.content{padding-top:88px;padding-bottom:100px}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:32px}.section-heading h2{font:600 clamp(30px,4vw,47px) Oswald,sans-serif;margin:12px 0 0}.section-heading p{font-size:13px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:white;border-top:4px solid var(--wine);padding:24px 23px 20px;min-height:275px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-5px);box-shadow:0 13px 30px #22244b18}.card-index{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--wine)}.card h3{font:600 31px Oswald,sans-serif;margin:30px 0 8px;text-transform:uppercase}.card p{font-size:13px;line-height:1.65;color:var(--muted);margin:0}.card-arrow{margin-top:auto;text-align:right;font-size:24px;color:var(--wine)}.mission{background:#e8e4e6}.mission-inner{text-align:center;padding-top:100px;padding-bottom:110px}.mission h2{font-size:clamp(43px,6vw,78px);margin:20px 0}.mission h2 em{color:var(--wine)}.mission p{max-width:600px;margin:0 auto;color:#565866;line-height:1.8}.footer-inner{min-height:102px;display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:11px;letter-spacing:1.5px;font-weight:700}footer{background:var(--navy);color:white}.footer-inner div{display:flex;gap:22px}@media(max-width:850px){.top-inner{flex-direction:column;align-items:flex-start;padding-top:16px;padding-bottom:20px}.top nav{gap:15px}.hero-inner{grid-template-columns:1fr;padding-top:55px;padding-bottom:55px}.hero-art img{max-width:250px}.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:540px){.wrap{padding-left:19px;padding-right:19px}.top nav{gap:10px;font-size:10px}.hero h1{font-size:54px}.hero-inner{gap:10px}.hero-art img{max-width:190px}.section-heading{align-items:flex-start;flex-direction:column}.cards{grid-template-columns:1fr}.card{min-height:200px}.card h3{margin-top:16px}.footer-inner{align-items:flex-start;flex-direction:column;justify-content:center}}
-</style>
+<SiteLayout title="Cinecult Magazine | Cinema Through the Decades">
+<section class="homehero"><div class="wrap heroinner"><div class="hero-copy"><span class="hero-kicker">CINECULT MAGAZINE / AN INDEPENDENT FILM JOURNAL</span><h1>THE STORIES<br/>BEHIND<br/><em>THE SCREEN.</em></h1><p>Rediscover silent cinema, timeless classics and the films that have shaped generations.</p><a class="herolink" href="/film-reviews/">EXPLORE FILM REVIEWS <span>↗</span></a></div><div class="hero-visual"><img src="/cinecult-logo.jpg" alt="Original Cinecult Magazine logo"/><span>THE ART · THE HISTORY · THE CULTURE</span></div></div></section>
+<div class="wrap contentwrap"><section class="intro"><span class="eyebrow">WELCOME TO CINECULT</span><p>From the silent era to modern cinema, Cinecult is a home for thoughtful writing, cinematic discoveries and the moving-image arts.</p></section>
+<section><div class="sectionheader"><h2>Explore Cinema by Era</h2><a href="/film-reviews/">ALL FILM REVIEWS ↗</a></div><a class="silent" href="/film-reviews/silent-films/"><b>Silent Films</b><span>Step into the era that shaped the language of cinema ↗</span></a><div class="chipgrid">{eras.filter(era => era.decade).map(era => <a class="chip" href={`/film-reviews/${era.slug}/`}>{era.name}</a>)}</div></section>
+<section><div class="sectionheader"><h2>Latest Articles</h2></div><ArticleGrid posts={latest} emptyLabel="Your first Cinecult stories will appear here." /></section>
+<section><div class="sectionheader"><h2>Discover More</h2></div><div class="discover"><a href="/short-films/"><span class="eyebrow">01 / THE MOVING IMAGE</span><h3>Short Films</h3><p>Small stories. Lasting impact.</p><b>EXPLORE ↗</b></a><a href="/interviews/"><span class="eyebrow">02 / IN CONVERSATION</span><h3>Interviews</h3><p>Meet the people behind the lens.</p><b>EXPLORE ↗</b></a><a href="/merch/"><span class="eyebrow">03 / THE CINECULT SHOP</span><h3>Merch</h3><p>Wear your love for cinema.</p><b>DISCOVER ↗</b></a></div></section></div>
+</SiteLayout>
+<style>.homehero{background:linear-gradient(115deg,#161a3c,#20244e 60%,#57233d);color:#fff}.heroinner{display:grid;grid-template-columns:1.3fr .8fr;gap:65px;min-height:540px;align-items:center;padding-top:65px;padding-bottom:65px}.hero-kicker{font-size:10px;letter-spacing:2.6px;color:#dcb4c2}.hero-copy h1{font:600 clamp(54px,7vw,100px)/1 'Oswald',sans-serif;letter-spacing:-.7px;margin:27px 0}.hero-copy h1 em{font-style:normal;color:#e5aabc}.hero-copy p{font-size:17px;line-height:1.65;color:#d6d7e5;max-width:480px}.herolink{display:inline-flex;gap:30px;background:#861934;color:#fff;padding:17px 20px;margin-top:20px;font-size:12px;letter-spacing:1px;font-weight:700}.hero-visual{border:1px solid #ffffff30;background:#ffffff0b;min-height:350px;padding:45px 30px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px}.hero-visual img{width:min(270px,100%);height:270px;object-fit:contain;background:#fff;padding:4px}.hero-visual span{font-size:10px;letter-spacing:1.4px;color:#e2cbd4;text-align:center}.intro{display:flex;gap:40px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:42px 0 15px}.intro p{max-width:640px;line-height:1.7;color:#565767}.discover{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.discover a{display:flex;flex-direction:column;min-height:225px;background:#fff;border-top:4px solid var(--wine);padding:24px}.discover h3{font:600 34px 'Oswald',sans-serif;margin:30px 0 4px;text-transform:uppercase}.discover p{font-size:13px;color:var(--muted)}.discover b{margin-top:auto;align-self:flex-end;font-size:11px;color:var(--wine)}@media(max-width:850px){.heroinner{gap:25px;min-height:450px}.hero-copy h1{font-size:62px}.hero-visual img{height:190px}.discover{grid-template-columns:1fr 1fr}}@media(max-width:620px){.heroinner{grid-template-columns:1fr;padding-top:40px;padding-bottom:40px}.hero-copy h1{font-size:57px}.hero-visual{min-height:210px;padding:20px;gap:15px}.hero-visual img{height:125px;width:125px}.intro{display:block}.discover{grid-template-columns:1fr}.discover a{min-height:170px}.discover h3{margin-top:20px}}</style>

@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ArticleGrid from '../../components/ArticleGrid.astro';
+import { eras } from '../../data/site.js';
+import { articles } from '../../data/articles.js';
+const reviews = articles.filter(article => article.category === 'film-reviews');
+---
+<SiteLayout title="Film Reviews | Cinecult Magazine" description="Explore Cinecult film reviews, from silent films to the 2020s."><div class="wrap contentwrap"><div class="pagelead"><span class="eyebrow">THE CINECULT ARCHIVE</span><h1>Film Reviews</h1><p>Discover cinema across the decades, from silent masterpieces to modern classics.</p></div><a class="silent" href="/film-reviews/silent-films/"><b>Silent Films</b><span>Explore the silent era ↗</span></a><div class="chipgrid">{eras.filter(e=>e.decade).map(e=><a class="chip" href={`/film-reviews/${e.slug}/`}>{e.name}</a>)}</div><div class="sectionheader"><h2>Film Reviews</h2></div><ArticleGrid posts={reviews}/></div></SiteLayout>
