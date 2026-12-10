@@ -1,0 +1,85 @@
+
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: articles
+    label: Articles
+    type: collection
+    path: src/content/articles
+    filename: "{primary}.md"
+    view:
+      fields: [title, category, era, date, draft]
+      primary: title
+    fields:
+      - name: title
+        label: Article Title
+        type: string
+        required: true
+
+      - name: description
+        label: Short Description
+        type: text
+
+      - name: author
+        label: Author
+        type: string
+
+      - name: date
+        label: Publication Date
+        type: date
+
+      - name: category
+        label: Main Category
+        type: select
+        required: true
+        options:
+          values:
+            - name: film-reviews
+              label: Film Reviews
+            - name: short-films
+              label: Short Films
+            - name: interviews
+              label: Interviews
+
+      - name: era
+        label: Film Era
+        type: select
+        options:
+          values:
+            - name: silent-films
+              label: Silent Films
+            - name: 1930s
+              label: 1930s
+            - name: 1940s
+              label: 1940s
+            - name: 1950s
+              label: 1950s
+            - name: 1960s
+              label: 1960s
+            - name: 1970s
+              label: 1970s
+            - name: 1980s
+              label: 1980s
+            - name: 1990s
+              label: 1990s
+            - name: 2000s
+              label: 2000s
+            - name: 2010s
+              label: 2010s
+            - name: 2020s
+              label: 2020s
+
+      - name: cover
+        label: Cover Image
+        type: image
+
+      - name: draft
+        label: Save as Draft
+        type: boolean
+        default: true
+
+      - name: body
+        label: Article Content
+        type: rich-text
