@@ -11,7 +11,7 @@ era:
   - 1970s
   - 1980s
 cover: /uploads/Andrei Tarkovsky.jpg
-draft: true
+draft: false
 ---
 **Andrei Tarkovsky - all his films ranked**
 
