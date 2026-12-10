@@ -10,6 +10,6 @@ export function getStaticPaths() {
 }
 const { era } = Astro.props;
 const name = era === 'silent-films' ? 'Silent Films' : era;
-const matches = articles.filter(article => article.category === 'film-reviews' && article.era === era);
+const matches = articles.filter(article => article.category === 'film-reviews' && article.era.includes(era));
 ---
 <SiteLayout title={`${name} Film Reviews | Cinecult Magazine`} description={`Read Cinecult Magazine film reviews in ${name}.`}><div class="wrap contentwrap"><div class="pagelead"><span class="eyebrow"><a href="/film-reviews/">FILM REVIEWS</a> / EXPLORE BY ERA</span><h1>{name}</h1><p>{era === 'silent-films' ? 'Discover the remarkable world of cinema before synchronized sound.' : `Explore film reviews and cinematic discoveries from the ${name}.`}</p></div><ArticleGrid posts={matches} emptyLabel={`No ${name} film reviews have been published yet.`}/></div></SiteLayout>
