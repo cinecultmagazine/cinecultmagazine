@@ -20,7 +20,9 @@ export function toArticleCard(entry) {
     author: data.author || 'Cinecult Magazine',
     date: data.date ? new Date(data.date).toISOString().slice(0, 10) : '',
     category: data.category,
-    era: data.era || '',
+    era: Array.isArray(data.era)
+  ? data.era
+  : data.era ? [data.era] : [],
     cover: data.cover || '',
   };
 }
