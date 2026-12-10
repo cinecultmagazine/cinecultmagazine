@@ -10,7 +10,7 @@ const articles = defineCollection({
     author: z.string().optional(),
     date: z.coerce.date().optional(),
     category: z.enum(['film-reviews', 'short-films', 'interviews']),
-    era: z.string().optional(),
+    era: z.array(z.string()).optional(),
     cover: z.string().optional(),
     draft: z.boolean().default(true),
   }),
