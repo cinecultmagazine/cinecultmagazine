@@ -2,7 +2,8 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import ArticleGrid from '../components/ArticleGrid.astro';
 import { eras } from '../data/site.js';
-import { articles } from '../data/articles.js';
+import { getPublishedArticles } from '../data/articles.js';
+const articles = await getPublishedArticles();
 const latest = articles.slice(0,6);
 ---
 <SiteLayout title="Cinecult Magazine | Cinema Through the Decades">

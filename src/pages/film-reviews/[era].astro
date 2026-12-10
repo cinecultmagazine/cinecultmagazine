@@ -1,7 +1,8 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import ArticleGrid from '../../components/ArticleGrid.astro';
-import { articles } from '../../data/articles.js';
+import { getPublishedArticles } from '../../data/articles.js';
+const articles = await getPublishedArticles();
 export function getStaticPaths() {
   // Keep the route list inside getStaticPaths; Astro runs this in isolated scope.
   const names = ['silent-films','1930s','1940s','1950s','1960s','1970s','1980s','1990s','2000s','2010s','2020s'];

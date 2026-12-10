@@ -1,7 +1,8 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import ArticleGrid from '../components/ArticleGrid.astro';
-import { articles } from '../data/articles.js';
+import { getPublishedArticles } from '../data/articles.js';
+const articles = await getPublishedArticles();
 const posts = articles.filter(a => a.category === 'interviews');
 ---
 <SiteLayout title="Interviews | Cinecult Magazine"><div class="wrap contentwrap"><div class="pagelead"><span class="eyebrow">CINECULT MAGAZINE</span><h1>Interviews</h1><p>Conversations with filmmakers, artists and creative voices.</p></div><ArticleGrid posts={posts} emptyLabel="This section is ready for original Cinecult articles."/></div></SiteLayout>
